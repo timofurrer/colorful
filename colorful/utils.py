@@ -18,9 +18,10 @@ def hex_to_rgb(value):
     value = value.lstrip('#')
     check_hex(value)
 
-    length = len(value)
-    step = int(length / 3)
-    return tuple(int(value[i:i+step], 16) for i in range(0, length, step))
+    if len(value) == 3:
+        value = ''.join(c * 2 for c in value)
+
+    return tuple(int(value[i:i+2], 16) for i in range(0, 6, 2))
 
 
 def check_hex(value):

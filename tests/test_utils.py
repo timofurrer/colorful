@@ -51,3 +51,14 @@ def test_hex_to_rgb_error(hex_error_value):
     """
     with pytest.raises(ValueError):
         utils.hex_to_rgb(hex_error_value)
+
+
+@pytest.mark.parametrize('hex_value,expected_rgb', [
+    ('#000', (0, 0, 0)),
+    ('#fff', (255, 255, 255)),
+    ('#FFF', (255, 255, 255)),
+    ('#f0a', (255, 0, 170)),
+    ('369', (51, 102, 153)),
+])
+def test_hex_to_rgb_shorthand_conversion(hex_value, expected_rgb):
+    assert utils.hex_to_rgb(hex_value) == expected_rgb
