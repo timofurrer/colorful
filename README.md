@@ -221,29 +221,9 @@ print(cf.yellow('yellow'), cf.orange('orange'),
     cf.cyan('cyan'), cf.green('green'))
 ```
 
-`use_style()` replaces the active palette, so names such as `darkGreen`
-may no longer be available. For a temporary style, use the object returned
-by `with_style()` and keep using `cf` for the original palette:
-
-```python
-import colorful as cf
-
-with cf.with_style('solarized') as styled:
-    print(styled.red('Solarized red'))
-print(cf.darkGreen('Back to the default X11 palette'))
-```
-
-If you need to change the module-wide style, save the current palette
-before switching and restore it with `use_palette()`:
-
-```python
-saved_palette = cf.colorpalette.copy()
-try:
-    cf.use_style('monokai')
-    print(cf.magenta('Monokai magenta'))
-finally:
-    cf.use_palette(saved_palette)
-```
+To restore the original X11 colors after `cf.use_style()`, save
+`cf.colorpalette.copy()` first and pass it to `cf.use_palette()` afterwards.
+For a temporary change, see [`with_style()`](#temporarily-change-colorful-settings).
 
 The following styles are already supported:
 
