@@ -86,7 +86,7 @@ def translate_rgb_to_ansi_code(red, green, blue, offset, colormode):
         end_code = ansi.ANSI_ESCAPE_CODE.format(code=offset + ansi.COLOR_CLOSE_OFFSET)
         return start_code, end_code
 
-    raise ColorfulAttributeError('invalid color mode "{}"'.format(colormode))
+    raise ColorfulAttributeError(f'invalid color mode "{colormode}"')
 
 
 def translate_colorname_to_ansi_code(colorname, offset, colormode, colorpalette):

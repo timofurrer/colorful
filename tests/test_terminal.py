@@ -8,13 +8,9 @@ Terminal string styling done right, in Python.
 :license: MIT, see LICENSE for more details.
 """
 
-import os
 import sys
 
 import pytest
-
-# do not overwrite module
-os.environ['COLORFUL_NO_MODULE_OVERWRITE'] = '1'
 
 import colorful.terminal as terminal  # noqa
 

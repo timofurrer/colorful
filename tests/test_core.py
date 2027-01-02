@@ -13,9 +13,6 @@ import sys
 
 import pytest
 
-# do not overwrite module
-os.environ['COLORFUL_NO_MODULE_OVERWRITE'] = '1'
-
 import colorful.core as core  # noqa
 import colorful.terminal as terminal  # noqa
 
@@ -824,7 +821,7 @@ def test_colorfulstring_format_protocol():
     colorful = core.Colorful(colormode=terminal.ANSI_8_COLORS)
     s = colorful.black('father')
 
-    string = 'No, I am your {}'.format(s)
+    string = f'No, I am your {s}'
     assert string == 'No, I am your \033[30mfather\033[39m\033[26m'
 
     string = colorful.red('No, I am your {0}')
@@ -855,7 +852,7 @@ def test_underling_type_should_be_stored_as_str():
     colorful = core.Colorful(colormode=terminal.NO_COLORS)
 
     # when
-    s = "foo: {}".format(str(colorful.red(1)))
+    s = f"foo: {str(colorful.red(1))}"
 
     # then
     assert str(s) == "foo: 1"
