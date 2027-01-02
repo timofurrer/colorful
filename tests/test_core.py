@@ -13,9 +13,6 @@ import sys
 
 import pytest
 
-# do not overwrite module
-os.environ['COLORFUL_NO_MODULE_OVERWRITE'] = '1'
-
 import colorful.core as core  # noqa
 import colorful.terminal as terminal  # noqa
 

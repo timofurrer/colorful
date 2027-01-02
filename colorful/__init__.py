@@ -118,14 +118,3 @@ class ColorfulModule(types.ModuleType):
                 pass  # fallback to colorful functionality
 
         return getattr(self.colorful, name)
-
-
-if os.environ.get('COLORFUL_NO_MODULE_OVERWRITE', '0') != '1':
-    # Unfortunately, prior to Python 3.4 the replaced
-    # modules gets garbage collected which will
-    # destroy all currently imported modules.
-    # To prevent this, is to store a backup of the original
-    # modules in sys.modules.
-    sys.modules[__name__ + '_orig'] = sys.modules[__name__]
-    # expose the Colorful class as module
-    sys.modules[__name__] = ColorfulModule(Colorful(), __name__)
