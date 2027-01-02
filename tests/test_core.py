@@ -425,6 +425,41 @@ def test_invalid_color_name():
     assert str(exc.value) == expected
 
 
+@pytest.mark.parametrize('style_string,expected_error', [
+    ('on', 'invalid style "on": missing background color after "on"'),
+    ('bold_on', 'invalid style "bold_on": missing background color after "on"'),
+    ('red_on', 'invalid style "red_on": missing background color after "on"'),
+    ('red_black', 'invalid style "red_black": expected "on" before background color, got "black"'),
+    (
+        'red_foo_black',
+        'invalid style "red_foo_black": expected "on" before background color, got "foo"',
+    ),
+    (
+        'black_bold',
+        'invalid style "black_bold": expected "on" before background color, got "bold"',
+    ),
+    ('red_', 'invalid style "red_": expected "on" before background color, got ""'),
+    ('red_on_black_extra', 'invalid style "red_on_black_extra": unexpected trailing "extra"'),
+    ('red_on_black_', 'invalid style "red_on_black_": unexpected trailing ""'),
+    (
+        'bold_red_on_black_italic',
+        'invalid style "bold_red_on_black_italic": unexpected trailing "italic"',
+    ),
+    ('on_black_on_white', 'invalid style "on_black_on_white": unexpected trailing "on_white"'),
+])
+@pytest.mark.parametrize('colormode', [terminal.NO_COLORS, terminal.ANSI_8_COLORS])
+def test_invalid_style_syntax(style_string, expected_error, colormode):
+    """
+    Test that malformed style strings raise ColorfulAttributeError instead of being ignored
+    """
+    colorful = core.Colorful(colormode=colormode)
+
+    assert not hasattr(colorful, style_string)
+    with pytest.raises(core.ColorfulAttributeError) as exc:
+        core.translate_style(style_string, colormode=colormode, colorpalette=core.COLOR_PALETTE)
+    assert str(exc.value) == expected_error
+
+
 @pytest.mark.skipif(not sys.stdout.isatty(), reason='fails without a tty')
 @pytest.mark.parametrize('env,expected', [
     ({'COLORFUL_DISABLE': '1'}, terminal.NO_COLORS),
