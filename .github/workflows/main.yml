@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        python-version: [3.11, 3.12, 3.13, 3.14]
+        python-version: [3.11, 3.12, 3.13, 3.14, 3.15]
         os: [ubuntu-latest, windows-latest, macOS-latest]
 
     steps:
@@ -52,11 +52,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
-      - name: Set up Python 3.12
+      - name: Set up Python 3.15
         if: startsWith(github.event.ref, 'refs/tags')
         uses: actions/setup-python@v6
         with:
-          python-version: 3.12
+          python-version: 3.15
       - name: Build Package
         if: startsWith(github.event.ref, 'refs/tags')
         run: |
