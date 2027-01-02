@@ -43,7 +43,7 @@ COLOR_CLOSE_OFFSET = 9
 CSI = '\033['
 
 #: Holds the base ANSI escape code
-ANSI_ESCAPE_CODE = '{csi}{{code}}m'.format(csi=CSI)
+ANSI_ESCAPE_CODE = f'{CSI}{{code}}m'
 
 #: Holds the placeholder for the nest indicators
 NEST_PLACEHOLDER = ANSI_ESCAPE_CODE.format(code=26)

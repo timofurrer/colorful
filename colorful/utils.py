@@ -33,8 +33,8 @@ def check_hex(value):
     """
     length = len(value)
     if length not in (3, 6):
-        raise ValueError('Hex string #{} is too long'.format(value))
+        raise ValueError(f'Hex string #{value} is too long')
 
-    regex = r'[0-9a-f]{{{length}}}'.format(length=length)
+    regex = fr'[0-9a-f]{{{length}}}'
     if not re.search(regex, value, re.I):
-        raise ValueError('Invalid Hex String: #{}'.format(value))
+        raise ValueError(f'Invalid Hex String: #{value}')

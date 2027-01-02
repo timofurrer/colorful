@@ -31,7 +31,7 @@ def test_hex_to_rgb_conversion(hex_value):
     Test the conversion from a RGB hex value to a RGB channel triplet
     """
     red, green, blue = utils.hex_to_rgb(hex_value)
-    assert '#{:02X}{:02X}{:02X}'.format(red, green, blue).lower() == hex_value.lower()
+    assert f'#{red:02X}{green:02X}{blue:02X}'.lower() == hex_value.lower()
 
 
 @pytest.mark.parametrize('hex_error_value', [
