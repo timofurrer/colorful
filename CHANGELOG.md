@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 *Nothing here yet.*
 
+## Removed
+- Remove Python 3.4 to 3.10 support
+
 ## [v0.5.8]
 ## Fixed
 - Test Python 3.14 support

@@ -38,11 +38,7 @@ class VersionFinder(ast.NodeVisitor):
     def visit_Assign(self, node):
         try:
             if node.targets[0].id == '__version__':
-                try:
-                    # Python 3.8+
-                    self.version = node.value.value
-                except AttributeError:
-                    self.version = node.value.s
+                self.version = node.value.value
         except:
             pass
 
@@ -95,13 +91,6 @@ if __name__ == '__main__':
             'Operating System :: Microsoft :: Windows',
             'Programming Language :: Python',
             'Programming Language :: Python :: 3',
-            'Programming Language :: Python :: 3.4',
-            'Programming Language :: Python :: 3.5',
-            'Programming Language :: Python :: 3.6',
-            'Programming Language :: Python :: 3.7',
-            'Programming Language :: Python :: 3.8',
-            'Programming Language :: Python :: 3.9',
-            'Programming Language :: Python :: 3.10',
             'Programming Language :: Python :: 3.11',
             'Programming Language :: Python :: 3.12',
             'Programming Language :: Python :: 3.13',
