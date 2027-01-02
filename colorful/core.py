@@ -182,14 +182,29 @@ def translate_style(style, colormode, colorpalette):
             ansi_start_sequence.append(ansi_start_code)
             ansi_end_sequence.append(ansi_end_code)
             # consume the required 'on' keyword after the foreground color
-            next(style_parts)
+            separator = next(style_parts)
+            if separator != 'on':
+                raise ColorfulAttributeError(
+                    'invalid style "{}": expected "on" before background color, got "{}"'.format(
+                        style, separator))
 
         # next part has to be the background color
-        part = next(style_parts)
+        try:
+            part = next(style_parts)
+        except StopIteration:
+            raise ColorfulAttributeError(
+                'invalid style "{}": missing background color after "on"'.format(style))
         ansi_start_code, ansi_end_code = translate_colorname_to_ansi_code(
             part, ansi.BACKGROUND_COLOR_OFFSET, colormode, colorpalette)
         ansi_start_sequence.append(ansi_start_code)
         ansi_end_sequence.append(ansi_end_code)
+
+        # reject trailing parts after the background color
+        remaining = list(style_parts)
+        if remaining:
+            raise ColorfulAttributeError(
+                'invalid style "{}": unexpected trailing "{}"'.format(
+                    style, '_'.join(remaining)))
     except StopIteration:  # we've consumed all parts of the styling string
         pass
 
