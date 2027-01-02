@@ -221,6 +221,10 @@ print(cf.yellow('yellow'), cf.orange('orange'),
     cf.cyan('cyan'), cf.green('green'))
 ```
 
+To restore the original X11 colors after `cf.use_style()`, save
+`cf.colorpalette.copy()` first and pass it to `cf.use_palette()` afterwards.
+For a temporary change, see [`with_style()`](#temporarily-change-colorful-settings).
+
 The following styles are already supported:
 
 <details open>
